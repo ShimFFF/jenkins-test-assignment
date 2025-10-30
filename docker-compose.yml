@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk17   # JDK17 내장 Jenkins 공식 이미지
+    container_name: jenkins
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # Jenkins 웹 UI
+      - "50000:50000" # Jenkins 에이전트 통신 포트
+    environment:
+      - JAVA_OPTS=-Dfile.encoding=UTF-8
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock  # Jenkins가 호스트 Docker 제어 가능 (옵션)
+      - ./jenkins_data:/workspace                  # 소스코드 mount (선택)
+    user: root  # root 권한으로 실행 (Gradle Wrapper 권한 문제 방지)
+
+volumes:
+  jenkins_home:
