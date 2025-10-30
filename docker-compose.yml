@@ -16,5 +16,14 @@ services:
       - ./jenkins_data:/workspace                  # 소스코드 mount (선택)
     user: root  # root 권한으로 실행 (Gradle Wrapper 권한 문제 방지)
 
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_TOKEN}
+    command: http jenkins:8080 # Jenkins가 호스트 8080에서 돌고 있다면
+    ports:
+      - "4040:4040"   # ngrok 웹 인터페이스
+
 volumes:
   jenkins_home:

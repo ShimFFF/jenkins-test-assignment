@@ -17,6 +17,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Gradle 빌드 중...'
+                sh 'chmod +x gradlew'
                 sh './gradlew clean build'
             }
         }

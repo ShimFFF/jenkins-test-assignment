@@ -5,3 +5,5 @@
 .build
 
 .jenkins_data
+
+.env
